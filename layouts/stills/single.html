@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="detail">
+  <a class="back" href="{{ .CurrentSection.RelPermalink }}">← fotografía</a>
+  <header class="page-head"><h1>{{ .Title }}</h1></header>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="series">
+    {{ range $i, $photo := .Params.fotos }}
+      <figure><img src="{{ .imagen }}" alt="{{ .alt }}" {{ if $i }}loading="lazy"{{ else }}fetchpriority="high"{{ end }} decoding="async">{{ with .pie }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+    {{ else }}
+      {{ with .Params.image }}<figure><img src="{{ . }}" alt="{{ $.Params.alt | default $.Title }}"></figure>{{ end }}
+    {{ end }}
+  </div>
+</article>
+{{ end }}

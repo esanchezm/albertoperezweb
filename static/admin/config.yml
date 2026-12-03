@@ -39,7 +39,17 @@ collections:
     slug: '{{slug}}'
     fields:
       - *title
-      - {label: Fotografía, name: image, widget: image}
+      - {label: Portada de la serie, name: image, widget: image}
+      - label: Fotografías de la serie
+        name: fotos
+        widget: list
+        required: false
+        allow_reorder: true
+        hint: Arrastra las fotografías para ordenar la secuencia. La portada solo aparece dentro si la incluyes aquí o dejas vacía la lista.
+        fields:
+          - {label: Imagen, name: imagen, widget: image}
+          - {label: Descripción alternativa, name: alt, widget: string}
+          - {label: Pie de foto, name: pie, widget: string, required: false}
       - &alt {label: Texto alternativo de la imagen, name: alt, widget: string, required: false}
       - *date
       - *weight
