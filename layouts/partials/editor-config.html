@@ -1,0 +1,8 @@
+{{/* Decap's mixed picker is rebuilt from the published pieces on every Hugo build. */}}
+{{ $choices := slice }}
+{{ range where site.RegularPages "Section" "in" (slice "work" "stills") }}
+  {{ $choices = $choices | append (dict "label" (printf "%s · %s" (partial "section-label.html" .Section) .Title) "value" (printf "/%s/%s" .Section .File.ContentBaseName)) }}
+{{ end }}
+{{ $source := readFile "static/admin/config.yml" }}
+{{ $config := resources.FromString "admin/portfolio.yml" (replace $source "[] # portfolio choices" ($choices | jsonify)) }}
+{{ $published := $config.RelPermalink }}

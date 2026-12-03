@@ -1,25 +1,11 @@
 {{ define "main" }}
-{{ $heroImg := .Params.hero_image | default "/images/hero.jpg" }}
-{{ $tagline := .Params.tagline | default (.Site.Params.tagline | default "Historias contadas con luz") }}
-{{ $subtitle := .Params.subtitle | default (.Site.Params.subtitle | default "Director de Fotografía · Madrid") }}
-<div class="hero">
-  <div class="hero__bg" style="background-image: url('{{ $heroImg }}');"></div>
-  <div class="hero__content">
-    <div class="hero__accent-line"></div>
-    <h1 class="hero__title">{{ $tagline }}</h1>
-    <p class="hero__subtitle">{{ $subtitle }}</p>
+  {{ partial "editor-config.html" . }}
+  <header class="page-head"><h1>{{ if in (slice "Home" "Inicio" "") .Title }}Selección{{ else }}{{ .Title }}{{ end }}</h1>{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}</header>
+  <div class="folio curated">
+    {{ range $i, $path := .Params.seleccion }}
+      {{ with site.GetPage $path }}{{ if and .IsPage (in (slice "work" "stills" "blog") .Section) }}
+        {{ partial "entry.html" (dict "page" . "first" (eq $i 0)) }}
+      {{ end }}{{ end }}
+    {{ end }}
   </div>
-</div>
-
-<div class="project-grid">
-  {{ range $i, $project := (where .Site.RegularPages "Section" "work").ByWeight }}
-  <a href="{{ .RelPermalink }}" class="project-card reveal" data-delay="{{ mul $i 80 }}">
-    <img class="project-card__img" src="{{ .Params.thumbnail }}" alt="{{ .Title }}" loading="lazy">
-    <div class="project-card__overlay">
-      <span class="project-card__category">{{ .Params.category }}</span>
-      <span class="project-card__title">{{ .Title }}</span>
-    </div>
-  </a>
-  {{ end }}
-</div>
 {{ end }}

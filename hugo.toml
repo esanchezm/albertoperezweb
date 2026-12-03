@@ -1,4 +1,5 @@
 baseURL = "https://centella.vision/"
+defaultContentLanguage = "es"
 languageCode = "es"
 title = "Alberto Pérez — Director de Fotografía"
 

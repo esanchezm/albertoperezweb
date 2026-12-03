@@ -5,68 +5,111 @@ backend:
   repo: esanchezm/albertoperezweb
   branch: main
 
+locale: es
 media_folder: static/images
 public_folder: /images
 
 collections:
   - name: work
-    label: "Projects"
+    label: Cine
     folder: content/work
     create: true
-    slug: "{{slug}}"
+    slug: '{{slug}}'
     fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Date", name: "date", widget: "datetime" }
-      - { label: "Category", name: "category", widget: "select",
-          options: ["Documental", "Cortometraje", "Comercial", "Videoclip", "Largometraje"] }
-      - { label: "Thumbnail", name: "thumbnail", widget: "image" }
-      - { label: "Hero Image", name: "hero_image", widget: "image" }
-      - { label: "Gallery", name: "gallery", widget: "list",
-          field: { label: "Image", name: "image", widget: "image" } }
-      - { label: "Role", name: "role", widget: "string" }
-      - { label: "Director", name: "director", widget: "string" }
-      - { label: "Camera", name: "camera", widget: "string", required: false }
-      - { label: "Lenses", name: "lenses", widget: "string", required: false }
-      - { label: "Vimeo ID", name: "vimeo_id", widget: "string", required: false }
-      - { label: "Sort Order", name: "weight", widget: "number", default: 10 }
-      - { label: "SEO Description", name: "description", widget: "string", required: false, hint: "Short description for search engines and social media (max ~160 characters)" }
-      - { label: "Description", name: "body", widget: "markdown" }
+      - &title {label: Título, name: title, widget: string}
+      - &date {label: Fecha, name: date, widget: datetime}
+      - {label: Categoría, name: category, widget: select, options: [Documental, Cortometraje, Comercial, Videoclip, Largometraje]}
+      - {label: Miniatura, name: thumbnail, widget: image}
+      - {label: Imagen principal, name: hero_image, widget: image}
+      - {label: Galería, name: gallery, widget: list, required: false, field: {label: Imagen, name: image, widget: image}}
+      - {label: Rol, name: role, widget: string, required: false}
+      - {label: Dirección, name: director, widget: string, required: false}
+      - {label: Cámara, name: camera, widget: string, required: false}
+      - {label: Ópticas, name: lenses, widget: string, required: false}
+      - {label: ID de Vimeo, name: vimeo_id, widget: string, required: false}
+      - &weight {label: Orden en la sección, name: weight, widget: number, value_type: int, default: 10}
+      - &description {label: Descripción breve, name: description, widget: text, required: false}
+      - &draft {label: Borrador, name: draft, widget: boolean, default: false, required: false}
+      - &body {label: Texto, name: body, widget: markdown, required: false}
 
   - name: stills
-    label: "Photography"
+    label: Fotografía
     folder: content/stills
     create: true
+    slug: '{{slug}}'
     fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Image", name: "image", widget: "image" }
-      - { label: "Date", name: "date", widget: "datetime" }
-      - { label: "Sort Order", name: "weight", widget: "number", default: 10 }
-      - { label: "SEO Description", name: "description", widget: "string", required: false, hint: "Short description for search engines and social media (max ~160 characters)" }
+      - *title
+      - {label: Fotografía, name: image, widget: image}
+      - &alt {label: Texto alternativo de la imagen, name: alt, widget: string, required: false}
+      - *date
+      - *weight
+      - *description
+      - *draft
+      - *body
+
+  - name: blog
+    label: Artículos
+    folder: content/blog
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - *title
+      - *date
+      - *description
+      - {label: Imagen de portada, name: image, widget: image, required: false}
+      - *alt
+      - *draft
+      - {label: Artículo, name: body, widget: markdown}
 
   - name: pages
-    label: "Pages"
+    label: Páginas
     files:
-      - label: "Homepage"
+      - label: Inicio
         name: home
         file: content/_index.md
         fields:
-          - { label: "Hero Image", name: "hero_image", widget: "image", hint: "Background image for the homepage hero section" }
-          - { label: "Tagline", name: "tagline", widget: "string", hint: "Main heading (e.g. Historias contadas con luz)" }
-          - { label: "Subtitle", name: "subtitle", widget: "string", hint: "Below the tagline (e.g. Director de Fotografía · Madrid)" }
-          - { label: "SEO Description", name: "description", widget: "string", required: false, hint: "Short description for search engines and social media" }
-      - label: "About"
+          - *title
+          - label: Selección de portada
+            name: seleccion
+            widget: list
+            required: false
+            collapsed: false
+            allow_reorder: true
+            label_singular: Pieza
+            hint: Elige una pieza por fila. Arrastra las filas para ordenar la portada.
+            field:
+              label: Pieza
+              name: referencia
+              widget: select
+              options: [] # portfolio choices
+          - {label: Imagen de cabecera, name: hero_image, widget: image, required: false}
+          - {label: Lema, name: tagline, widget: string, required: false}
+          - {label: Subtítulo, name: subtitle, widget: string, required: false}
+          - *description
+      - label: Sobre Alberto
         name: about
         file: content/about/_index.md
         fields:
-          - { label: "Portrait", name: "portrait", widget: "image" }
-          - { label: "Equipment", name: "equipment", widget: "list",
-              field: { label: "Item", name: "item", widget: "string" } }
-          - { label: "SEO Description", name: "description", widget: "string", required: false, hint: "Short description for search engines and social media" }
-          - { label: "Bio", name: "body", widget: "markdown" }
-      - label: "Contact"
+          - *title
+          - {label: Retrato, name: portrait, widget: image}
+          - {label: Equipo, name: equipment, widget: list, field: {label: Elemento, name: item, widget: string}}
+          - &social
+            label: Redes sociales
+            name: social
+            widget: object
+            required: false
+            fields:
+              - {label: IMDb, name: imdb, widget: string, required: false}
+              - {label: Vimeo, name: vimeo, widget: string, required: false}
+              - {label: Instagram, name: instagram, widget: string, required: false}
+          - *description
+          - *body
+      - label: Contacto
         name: contact
         file: content/contact/_index.md
         fields:
-          - { label: "Email", name: "email", widget: "string" }
-          - { label: "SEO Description", name: "description", widget: "string", required: false, hint: "Short description for search engines and social media" }
-          - { label: "Availability", name: "body", widget: "markdown", hint: "Availability text shown on the contact page" }
+          - *title
+          - {label: Correo electrónico, name: email, widget: string}
+          - *description
+          - *social
+          - {label: Disponibilidad, name: body, widget: markdown}

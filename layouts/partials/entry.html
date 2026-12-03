@@ -1,0 +1,9 @@
+{{ $first := .first }}
+{{ with .page }}
+  <a class="entry" href="{{ .RelPermalink }}">
+    {{ with or .Params.thumbnail .Params.image .Params.hero_image .Params.cover }}
+      <div class="print"><img src="{{ . }}" alt="" decoding="async" {{ if $first }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}></div>
+    {{ end }}
+    <div class="entry-line"><span class="entry-title">{{ .Title }}</span><span class="entry-kind">{{ .Params.category | default (partial "section-label.html" .Section) }}</span></div>
+  </a>
+{{ end }}

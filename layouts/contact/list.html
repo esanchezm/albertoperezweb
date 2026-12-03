@@ -1,23 +1,8 @@
 {{ define "main" }}
-<div class="contact-page">
-  <div class="contact-accent-line"></div>
-  <h2 class="contact-title">Hablemos</h2>
-  <p class="contact-text">
-    Disponible para proyectos de cine, publicidad, documentales y videoclips.<br>
-    Basado en Madrid, disponible para viajar.
-  </p>
-
-  {{ $email := .Site.Params.email }}{{ with .Params.email }}{{ $email = . }}{{ end }}
-  <a href="mailto:{{ $email }}" class="contact-email">{{ $email }}</a>
-
-  <div class="contact-social">
-    {{ with .Site.Params.social.instagram }}<a href="{{ . }}" class="social-link" target="_blank" rel="noopener">Instagram</a>{{ end }}
-    {{ with .Site.Params.social.vimeo }}<a href="{{ . }}" class="social-link" target="_blank" rel="noopener">Vimeo</a>{{ end }}
-    {{ with .Site.Params.social.imdb }}<a href="{{ . }}" class="social-link" target="_blank" rel="noopener">IMDb</a>{{ end }}
-  </div>
-
-  <div class="contact-footer-note">
-    <p>También puedes encontrarme en Madrid para un café y hablar de tu proyecto.</p>
-  </div>
-</div>
+<article class="contact"><header class="page-head"><h1>{{ .Title }}</h1></header>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ with or .Params.email site.Params.email }}<a class="address" href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+  {{ $social := .Params.social | default site.Params.social }}
+  <div class="social">{{ range $key := slice "instagram" "vimeo" "imdb" }}{{ with index $social $key }}<a href="{{ . }}">{{ index (dict "instagram" "Instagram" "vimeo" "Vimeo" "imdb" "IMDb") $key }}</a>{{ end }}{{ end }}</div>
+</article>
 {{ end }}
