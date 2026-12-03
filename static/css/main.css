@@ -1,4 +1,4 @@
-:root {color-scheme:light; --paper:#f8f7f3; --ink:#242520; --muted:#595a53; --rule:#cbc9bf; --edge:clamp(1rem,4.6vw,5rem)}
+:root {color-scheme:light; --paper:#f3efe7; --ink:#242520; --muted:#595a53; --rule:#cbc9bf; --edge:clamp(1rem,4.6vw,5rem)}
 *,*::before,*::after {box-sizing:border-box}
 body {margin:0 auto; padding:0 var(--edge); max-width:110rem; min-height:100vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font:1rem/1.55 Courier,'Courier New',monospace; text-transform:lowercase; overflow-wrap:anywhere}
 main {flex:1; min-width:0}
@@ -20,7 +20,7 @@ nav a,.back,.social a {display:inline-flex;align-items:center;min-height:44px}
 nav a:hover, nav a[aria-current],.entry:hover .entry-title,.journal a:hover h2 {text-decoration:underline}
 h1,h2,p,dl,dd {margin:0}
 h1,h2 {font-weight:normal;line-height:1.12;text-wrap:balance}
-h1 {font-size:clamp(1.45rem,2.1vw,2rem);font-style:italic;font-weight:400;line-height:1.22;letter-spacing:-.025em}
+h1 {font-size:clamp(1.25rem,1.4vw,2rem);font-weight:800;line-height:1.22;letter-spacing:-.025em}
 .series {display:grid;gap:clamp(2rem,6vw,5rem);margin-block:2rem}
 .series figure {margin:0 auto;width:fit-content;max-width:100%}
 .series img {max-height:85svh;width:auto;height:auto}
