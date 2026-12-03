@@ -1,6 +1,6 @@
 :root {color-scheme:light; --paper:#f8f7f3; --ink:#242520; --muted:#595a53; --rule:#cbc9bf; --edge:clamp(1rem,4.6vw,5rem)}
 *,*::before,*::after {box-sizing:border-box}
-body {margin:0 auto; padding:0 var(--edge); max-width:110rem; min-height:100vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font:1rem/1.55 Courier,'Courier New',monospace; overflow-wrap:anywhere}
+body {margin:0 auto; padding:0 var(--edge); max-width:110rem; min-height:100vh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font:1rem/1.55 Courier,'Courier New',monospace; text-transform:lowercase; overflow-wrap:anywhere}
 main {flex:1; min-width:0}
 img {display:block; max-width:100%; height:auto}
 a {color:inherit; text-underline-offset:.25em; text-decoration-thickness:1px}
