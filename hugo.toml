@@ -1,7 +1,7 @@
 baseURL = "https://centella.vision/"
 defaultContentLanguage = "es"
 languageCode = "es"
-title = "Centall Visión"
+title = "centella.vision"
 
 [params]
   tagline = "Historias contadas con luz"
