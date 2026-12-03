@@ -5,6 +5,10 @@
   {{ with or .Params.hero_image .Params.thumbnail }}<img class="original" src="{{ . }}" alt="{{ $.Params.alt | default $.Title }}" fetchpriority="high">{{ end }}
   <div class="notes"><div class="prose">{{ .Content }}</div><dl>{{ range $key := slice "role" "director" "camera" "lenses" }}{{ with index $.Params $key }}<div><dt>{{ index (dict "role" "Función" "director" "Dirección" "camera" "Cámara" "lenses" "Ópticas") $key }}</dt><dd>{{ . }}</dd></div>{{ end }}{{ end }}</dl></div>
   {{ with .Params.vimeo_id }}<iframe class="film" src="https://player.vimeo.com/video/{{ . }}" title="Vídeo: {{ $.Title }}" loading="lazy" allowfullscreen></iframe>{{ end }}
+  {{ with .Params.youtube }}
+    {{ $pattern := `^(?:[A-Za-z0-9_-]{11}|https?://(?:(?:www\.|m\.)?youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)[A-Za-z0-9_-]{11}(?:[?&#].*)?)$` }}
+    {{ if findRE $pattern . }}{{ $id := replaceRE `^https?://(?:(?:www\.|m\.)?youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)([A-Za-z0-9_-]{11}).*$` "$1" . }}<iframe class="film" src="https://www.youtube-nocookie.com/embed/{{ $id }}" title="YouTube: {{ $.Title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>{{ end }}
+  {{ end }}
   {{ with .Params.gallery }}<div class="gallery">{{ range $i, $img := . }}<img src="{{ $img }}" alt="{{ $.Title }}, fotograma {{ add 1 $i }}" loading="lazy">{{ end }}</div>{{ end }}
 </article>
 {{ end }}

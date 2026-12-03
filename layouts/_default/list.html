@@ -4,7 +4,9 @@
   <div class="journal">{{ range .RegularPages.ByDate.Reverse }}
     <article><a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2>{{ partial "date.html" . }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</article>
   {{ else }}<p>Aún no hay entradas publicadas.</p>{{ end }}</div>
+{{ else if eq .Section "stills" }}
+  <div class="folio photo-index">{{ $pages := .Pages.ByWeight }}{{ range $col := slice 0 1 }}<div class="photo-column">{{ range $i, $p := $pages }}{{ if eq (mod $i 2) $col }}<div style="order:{{ $i }}">{{ partial "entry.html" (dict "page" $p "first" (eq $i 0)) }}</div>{{ end }}{{ end }}</div>{{ end }}</div>
 {{ else }}
-  <div class="folio{{ if eq .Section "stills" }} photo-index{{ end }}">{{ range $i, $p := .Pages.ByWeight }}{{ partial "entry.html" (dict "page" $p "first" (eq $i 0)) }}{{ end }}</div>
+  <div class="folio">{{ range $i, $p := .Pages.ByWeight }}{{ partial "entry.html" (dict "page" $p "first" (eq $i 0)) }}{{ end }}</div>
 {{ end }}
 {{ end }}

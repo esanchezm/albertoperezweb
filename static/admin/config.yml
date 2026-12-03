@@ -26,6 +26,12 @@ collections:
       - {label: Dirección, name: director, widget: string, required: false}
       - {label: Cámara, name: camera, widget: string, required: false}
       - {label: Ópticas, name: lenses, widget: string, required: false}
+      - label: Vídeo de YouTube
+        name: youtube
+        widget: string
+        required: false
+        hint: Pega el enlace de Compartir de YouTube o el ID del vídeo. Se mostrará además de Vimeo si rellenas ambos.
+        pattern: ['^(?:[A-Za-z0-9_-]{11}|https?://(?:(?:www\.|m\.)?youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)[A-Za-z0-9_-]{11}(?:[?&#].*)?)$', 'Usa el enlace de Compartir de YouTube o su ID de 11 caracteres.']
       - {label: ID de Vimeo, name: vimeo_id, widget: string, required: false}
       - &weight {label: Orden en la sección, name: weight, widget: number, value_type: int, default: 10}
       - &description {label: Descripción breve, name: description, widget: text, required: false}
