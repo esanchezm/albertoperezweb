@@ -5,6 +5,6 @@
     <article><a href="{{ .RelPermalink }}"><h2>{{ .Title }}</h2>{{ partial "date.html" . }}</a>{{ with .Description }}<p>{{ . }}</p>{{ end }}</article>
   {{ else }}<p>Aún no hay entradas publicadas.</p>{{ end }}</div>
 {{ else }}
-  <div class="folio">{{ range $i, $p := .Pages.ByWeight }}{{ partial "entry.html" (dict "page" $p "first" (eq $i 0)) }}{{ end }}</div>
+  <div class="folio{{ if eq .Section "stills" }} photo-index{{ end }}">{{ range $i, $p := .Pages.ByWeight }}{{ partial "entry.html" (dict "page" $p "first" (eq $i 0)) }}{{ end }}</div>
 {{ end }}
 {{ end }}
