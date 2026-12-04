@@ -4,7 +4,7 @@
   <div class="folio curated">
     {{ range $i, $path := .Params.seleccion }}
       {{ with site.GetPage $path }}{{ if and .IsPage (in (slice "work" "stills" "blog") .Section) }}
-        {{ partial "entry.html" (dict "page" . "first" (eq $i 0)) }}
+        {{ partial "entry.html" (dict "page" . "curated" true "first" (eq $i 0)) }}
       {{ end }}{{ end }}
     {{ end }}
   </div>

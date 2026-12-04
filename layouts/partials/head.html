@@ -13,10 +13,10 @@
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="es_ES">
 {{- $ogImage := "" -}}
-{{- with .Params.thumbnail }}{{ $ogImage = . }}{{ end -}}
-{{- with .Params.hero_image }}{{ $ogImage = . }}{{ end -}}
-{{- with .Params.image }}{{ $ogImage = . }}{{ end -}}
-{{- if and (hasPrefix $ogImage "/") (not (fileExists (printf "static%s" $ogImage))) }}{{ $ogImage = "" }}{{ end -}}
+{{- with or .Params.image .Params.hero_image .Params.thumbnail .Params.cover .Params.portrait -}}
+  {{- $photo := partial "webphoto.html" . -}}
+  {{- if or $photo.srcset (not (hasPrefix . "/")) (hasPrefix . "//") (fileExists (printf "static%s" .)) -}}{{- $ogImage = $photo.src -}}{{- end -}}
+{{- end -}}
 {{- with $ogImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
 
 {{/* Twitter Card */}}
@@ -62,7 +62,7 @@
     "name": {{ . }}
   }{{ end }}{{ with .Params.category }},
   "genre": {{ . }}{{ end }}{{ with .Params.date }},
-  "dateCreated": {{ (time .).Format "2006-01-02" }}{{ end }}{{ with .Params.thumbnail }},
+  "dateCreated": {{ (time .).Format "2006-01-02" }}{{ end }}{{ with $ogImage }},
   "image": {{ . | absURL }}{{ end }}
 }
 </script>

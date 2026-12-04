@@ -1,0 +1,14 @@
+{{/* Prefer the smallest derivative at least 960px wide for non-srcset clients and metadata. */}}
+{{- $photo := dict "src" . -}}
+{{- with index (hugo.Data.webphotos | default dict) (string .) -}}
+  {{- $record := . -}}
+  {{- with .variants -}}
+    {{- $variants := sort . "width" -}}
+    {{- $fallback := index $variants (sub (len $variants) 1) -}}
+    {{- range $variants -}}{{- if ge .width 960 -}}{{- $fallback = . -}}{{- break -}}{{- end -}}{{- end -}}
+    {{- $candidates := slice -}}
+    {{- range $variants -}}{{- $candidates = $candidates | append (printf "%s %vw" .url .width) -}}{{- end -}}
+    {{- $photo = dict "src" $fallback.url "width" $record.width "height" $record.height "srcset" (delimit $candidates ", ") -}}
+  {{- end -}}
+{{- end -}}
+{{- return $photo -}}

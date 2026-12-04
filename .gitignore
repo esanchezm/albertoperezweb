@@ -2,3 +2,5 @@ reference/
 TASK.md
 public/
 resources/
+/static/web-images/
+/data/webphotos.json

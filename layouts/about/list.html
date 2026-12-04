@@ -3,7 +3,7 @@
   <div class="about-grid">
     <div>
       <div class="about-portrait">
-        <img src="{{ .Params.portrait | default "https://picsum.photos/seed/about1/600/800" }}" alt="Alberto Pérez">
+        {{ partial "responsive-image.html" (dict "src" (.Params.portrait | default "https://picsum.photos/seed/about1/600/800") "alt" "Alberto Pérez" "slot" "portrait" "first" true) }}
       </div>
     </div>
 

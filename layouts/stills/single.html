@@ -5,9 +5,9 @@
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   <div class="series">
     {{ range $i, $photo := .Params.fotos }}
-      <figure><img src="{{ .imagen }}" alt="{{ .alt }}" {{ if $i }}loading="lazy"{{ else }}fetchpriority="high"{{ end }} decoding="async">{{ with .pie }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+      <figure>{{ partial "responsive-image.html" (dict "src" .imagen "alt" .alt "first" (eq $i 0)) }}{{ with .pie }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
     {{ else }}
-      {{ with .Params.image }}<figure><img src="{{ . }}" alt="{{ $.Params.alt | default $.Title }}"></figure>{{ end }}
+      {{ with .Params.image }}<figure>{{ partial "responsive-image.html" (dict "src" . "alt" ($.Params.alt | default $.Title) "first" true) }}</figure>{{ end }}
     {{ end }}
   </div>
 </article>

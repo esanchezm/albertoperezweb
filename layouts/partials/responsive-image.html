@@ -1,0 +1,8 @@
+{{- $photo := partial "webphoto.html" .src -}}
+{{- $sizes := index (dict
+  "grid" "(max-width: 44rem) 91vw, (min-width: 110rem) 48rem, 44vw"
+  "portrait" "(max-width: 44rem) 91vw, (min-width: 110rem) 33rem, 30vw"
+  "prose" "(max-width: 44rem) 91vw, 70ch"
+  "full" "(min-width: 110rem) 100rem, 91vw"
+) (.slot | default "full") -}}
+<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $photo.src }}" alt="{{ .alt }}"{{ with .title }} title="{{ . }}"{{ end }}{{ with $photo.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}" width="{{ $photo.width }}" height="{{ $photo.height }}"{{ end }} decoding="async" {{ if .first }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>

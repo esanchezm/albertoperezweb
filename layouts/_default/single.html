@@ -2,7 +2,7 @@
 <article class="detail">
   {{ with .CurrentSection }}<a class="back" href="{{ .RelPermalink }}">← {{ partial "section-label.html" .Section }}</a>{{ end }}
   <header class="page-head"><h1>{{ .Title }}</h1>{{ if eq .Section "blog" }}{{ partial "date.html" . }}{{ end }}</header>
-  {{ with or .Params.image .Params.cover .Params.thumbnail }}<img class="original" src="{{ . }}" alt="{{ $.Params.alt | default $.Title }}">{{ end }}
+  {{ with or .Params.image .Params.cover .Params.thumbnail }}{{ partial "responsive-image.html" (dict "class" "original" "src" . "alt" ($.Params.alt | default $.Title) "first" true) }}{{ end }}
   <div class="prose">{{ .Content }}</div>
 </article>
 {{ end }}
